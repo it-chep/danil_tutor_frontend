@@ -1,12 +1,14 @@
-import { FC, useCallback, useEffect, useState } from "react";
+import { FC, useCallback, useState } from "react";
 import classes from './adminTransactions.module.scss'
-import { adminService, AdminTransactionItem, ITransactionsAdmin } from "../../../entities/admin";
-import { AuthError } from "../../../shared/err/AuthError";
-import { useMyActions } from "../../../entities/my";
-import { useGlobalMessageActions } from "../../../entities/globalMessage";
-import { LoaderSpinner } from "../../../shared/ui/spinner";
-import { Calendar } from "../../../features/calendar";
-import { getDateUTC } from "../../../shared/lib/helpers/getDateUTC";
+import { adminService, ITransactionsAdmin } from "../../../../entities/admin";
+import { AuthError } from "../../../../shared/err/AuthError";
+import { useMyActions } from "../../../../entities/my";
+import { useGlobalMessageActions } from "../../../../entities/globalMessage";
+import { LoaderSpinner } from "../../../../shared/ui/spinner";
+import { Calendar } from "../../../../features/calendar";
+import { getDateUTC } from "../../../../shared/lib/helpers/getDateUTC";
+import { Table } from "../table/Table";
+import { Items } from "../items/Items";
 
 
 export const AdminTransactions: FC = () => {
@@ -56,7 +58,7 @@ export const AdminTransactions: FC = () => {
                 transactions
                     &&
                 <>
-                {
+{
                     !isLoading  
                         &&
                     <section className={classes.count}>Кол-во транзакций: {count}</section>
@@ -64,24 +66,14 @@ export const AdminTransactions: FC = () => {
                 {
                     transactions.length
                         ?
-                    <table className={classes.table}>
-                        <thead>
-                            <tr className={classes.item}>
-                                <th>Дата</th>
-                                <th>Сумма</th>
-                                <th>Подтвержденная</th>
-                                <th>ФИО студента</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {transactions.map((transaction, ind) => 
-                                <AdminTransactionItem 
-                                    key={transaction.id} 
-                                    transaction={transaction} 
-                                />
-                            )}
-                        </tbody>
-                    </table>
+                    <>
+                        <Table
+                            transactions={transactions}
+                        />
+                        <Items 
+                            transactions={transactions}
+                        />
+                    </>
                         :
                     <></>
                 }

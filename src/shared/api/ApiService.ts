@@ -1,3 +1,4 @@
+import { findMock } from "../../app/mocks/Mocks";
 import { AuthError } from "../lib/helpers/AuthError";
 
 let isRefreshing = false;
@@ -9,17 +10,12 @@ async function refreshToken(): Promise<string> {
         const {message}: {message: string} = await res.json()
         throw new AuthError(message)
     }
-    try {
-        const newToken = await fetch(`${process.env.REACT_APP_SERVER_URL}/auth/auth/refresh`, {
-            credentials: 'include'
-        })
-        if(!newToken.ok) await authError(newToken)
-        const res: {token: string} = await newToken.json()
-        return res.token;
-    } 
-    catch (error) {
-        throw new Error('Failed to refresh token');
-    }
+    const newToken = await fetch(`${process.env.REACT_APP_SERVER_URL}/auth/refresh`, {
+        credentials: 'include'
+    })
+    if(!newToken.ok) await authError(newToken)
+    const res: {token: string} = await newToken.json()
+    return res.token;
 }
 
 export async function handleUnauthorized(requestFn: () => Promise<Response>): Promise<Response> {
@@ -52,7 +48,15 @@ export async function handleUnauthorized(requestFn: () => Promise<Response>): Pr
 }
 
 export const fetchAuth = async (url: string, init?: RequestInit, isRetry?: boolean): Promise<Response> => {
+
     const newInit: RequestInit = {...init};
+
+    if(process.env.REACT_APP_USE_MOCK === 'true'){
+        const res = await findMock(url)
+        if(res){
+            return res as Response
+        }
+    }
 
     newInit.headers = {
         ...newInit.headers,

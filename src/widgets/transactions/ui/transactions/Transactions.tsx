@@ -1,14 +1,14 @@
 import { FC, useCallback, useState } from "react";
-import { ITransactions, studentService, TransactionItem } from "../../../entities/student";
-import { useGlobalMessageActions } from "../../../entities/globalMessage";
-import { useMyActions } from "../../../entities/my";
-import { AuthError } from "../../../shared/err/AuthError";
+import { ITransactions, studentService, TransactionItemMobile } from "../../../../entities/student";
+import { useGlobalMessageActions } from "../../../../entities/globalMessage";
+import { useMyActions } from "../../../../entities/my";
+import { AuthError } from "../../../../shared/err/AuthError";
+import { getDateUTC } from "../../../../shared/lib/helpers/getDateUTC";
 import classes from './transactions.module.scss'
-import { Calendar } from "../../../features/calendar";
-import { OpenContainer } from "../../../features/openContainer";
-import { LoaderSpinner } from "../../../shared/ui/spinner";
-import { getDateUTC } from "../../../shared/lib/helpers/getDateUTC";
-
+import { OpenContainer } from "../../../../features/openContainer";
+import { Calendar } from "../../../../features/calendar";
+import { LoaderSpinner } from "../../../../shared/ui/spinner";
+import { Table } from "../table/Table";
 
 interface IProps {
     studentId: number;
@@ -58,7 +58,7 @@ export const Transactions: FC<IProps> = ({studentId}) => {
                     {
                         isLoading
                             ?
-                        <section className={classes.loader}><LoaderSpinner /></section>
+                        <section className={classes.loader}><LoaderSpinner/></section>
                             :
                         transactions
                             &&
@@ -71,25 +71,19 @@ export const Transactions: FC<IProps> = ({studentId}) => {
                         {
                             transactions.length
                                 ?
-                            <section className={classes.wrapTable}>
-                                <table className={classes.table}>
-                                    <thead>
-                                        <tr className={classes.item}>
-                                            <th>Дата</th>
-                                            <th>Сумма</th>
-                                            <th>Подтвержденная</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {transactions.map((transaction, ind) => 
-                                            <TransactionItem 
-                                                key={transaction.id} 
-                                                transaction={transaction} 
-                                            />
-                                        )}
-                                    </tbody>
-                                </table>
-                            </section>
+                            <>
+                                <Table
+                                    transactions={transactions}
+                                />
+                                <section className={classes.items}>
+                                    {transactions.map((transaction, ind) => 
+                                        <TransactionItemMobile
+                                            key={transaction.id} 
+                                            transaction={transaction} 
+                                        />
+                                    )}
+                                </section>
+                            </>
                                 :
                             <></>
                         }

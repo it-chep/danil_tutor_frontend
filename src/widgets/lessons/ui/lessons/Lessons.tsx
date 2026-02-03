@@ -1,15 +1,17 @@
 import { FC, useState, useCallback } from "react";
 import classes from './lessons.module.scss'
-import { ILesson, LessonItem, studentService } from "../../../entities/student";
-import { useGlobalMessageActions } from "../../../entities/globalMessage";
-import { useMyActions } from "../../../entities/my";
-import { AuthError } from "../../../shared/err/AuthError";
-import { Calendar } from "../../../features/calendar";
-import { LoaderSpinner } from "../../../shared/ui/spinner";
-import { DeleteAction } from "../../../features/deleteAction";
-import { ChangeDurationLesson } from "../../../features/changeDurationLesson";
-import { getDateUTC } from "../../../shared/lib/helpers/getDateUTC";
-import { OpenContainer } from "../../../features/openContainer";
+import { ILesson, LessonItem, studentService } from "../../../../entities/student";
+import { useGlobalMessageActions } from "../../../../entities/globalMessage";
+import { useMyActions } from "../../../../entities/my";
+import { AuthError } from "../../../../shared/err/AuthError";
+import { Calendar } from "../../../../features/calendar";
+import { LoaderSpinner } from "../../../../shared/ui/spinner";
+import { DeleteAction } from "../../../../features/deleteAction";
+import { ChangeDurationLesson } from "../../../../features/changeDurationLesson";
+import { getDateUTC } from "../../../../shared/lib/helpers/getDateUTC";
+import { OpenContainer } from "../../../../features/openContainer";
+import { Items } from "../items/Items";
+import { Table } from "../table/Table";
 
 interface IProps {
     studentId: number;
@@ -79,37 +81,18 @@ export const Lessons: FC<IProps> = ({studentId}) => {
                         {
                             lessons?.length
                                 ?
-                            <section className={classes.wrapTable}>
-                                <table className={classes.table}>
-                                    <thead>
-                                        <tr className={classes.item}>
-                                            <th>Дата</th>
-                                            <th>Длительность</th>
-                                            <th></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {lessons.map((lesson, ind) => 
-                                            <LessonItem key={lesson.id} lesson={lesson}>
-                                                <section className={classes.features}>
-                                                    <ChangeDurationLesson 
-                                                        lessonId={lesson.id}
-                                                        durationInit={`${lesson.duration_minutes}`} 
-                                                        dateInit={lesson.date}
-                                                        setData={setData(ind)}
-                                                    />
-                                                    <DeleteAction 
-                                                        questionText="Вы точно хотите удалить занятие ?"
-                                                        successText="Занятие успешно удалено"
-                                                        errorText="Ошибка при удалении занятия"
-                                                        onDelete={() => onDelete(ind, lesson.id)}
-                                                    />
-                                                </section>
-                                            </LessonItem>
-                                        )}
-                                    </tbody>
-                                </table>
-                            </section>
+                            <>
+                                <Table 
+                                    lessons={lessons}
+                                    setData={setData}
+                                    onDelete={onDelete}
+                                />
+                                <Items 
+                                    lessons={lessons}
+                                    setData={setData}
+                                    onDelete={onDelete}
+                                />
+                            </>
                                 :
                             <></>
                         }

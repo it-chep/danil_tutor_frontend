@@ -1,3 +1,6 @@
+export { AdminLessonItemMobile } from './ui/lessonItem/AdminLessonItemMobile'
+export { AdminTransactionItemMobile } from './ui/transactionItem/AdminTransactionItemMobile'
+export { AdminItemMobile } from './ui/item/AdminItemMobile'
 export { AdminLessonItem } from './ui/lessonItem/AdminLessonItem'
 export { AdminTransactionItem } from './ui/transactionItem/AdminTransactionItem'
 export { adminChange } from './lib/helpers/adminChange'

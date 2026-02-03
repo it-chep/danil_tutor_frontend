@@ -1,13 +1,15 @@
 import { FC, useEffect, useState } from "react";
 import classes from './adminsWidget.module.scss'
-import { MyButton } from "../../../shared/ui/button";
-import { LoaderSpinner } from "../../../shared/ui/spinner";
-import { AuthError } from "../../../shared/lib/helpers/AuthError";
-import { useMyActions } from "../../../entities/my";
-import { useGlobalMessageActions } from "../../../entities/globalMessage";
+import { MyButton } from "../../../../shared/ui/button";
+import { LoaderSpinner } from "../../../../shared/ui/spinner";
+import { AuthError } from "../../../../shared/lib/helpers/AuthError";
+import { useMyActions } from "../../../../entities/my";
+import { useGlobalMessageActions } from "../../../../entities/globalMessage";
 import { useNavigate } from "react-router-dom";
-import { ADMIN_CREATE_ROUTE } from "../../../app/router/routes";
-import { AdminItem, adminService, IAdmin } from "../../../entities/admin";
+import { ADMIN_CREATE_ROUTE } from "../../../../app/router/routes";
+import { AdminItem, adminService, IAdmin } from "../../../../entities/admin";
+import { Table } from "../table/Table";
+import { Items } from "../items/Items";
 
 
 export const AdminsWidget: FC = () => {
@@ -61,27 +63,14 @@ export const AdminsWidget: FC = () => {
                     ?
                 <section className="loader"><LoaderSpinner /></section>
                     :
-                <table className={classes.table}>
-                    <thead>
-                        <tr className={classes.item}>
-                            <th>ID</th>
-                            <th>Фио</th>
-                            <th>Телеграм</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {admins.map(admin => 
-                            <AdminItem 
-                                key={admin.id}
-                                admin={admin}
-                            >
-                                <MyButton onClick={() => router('/admin/' + admin.id)}>
-                                    Подробнее
-                                </MyButton>
-                            </AdminItem>
-                        )}
-                    </tbody>
-                </table>
+                <>
+                    <Table
+                        admins={admins}
+                    />
+                    <Items 
+                        admins={admins}
+                    />
+                </>
             }
         </section>
     )

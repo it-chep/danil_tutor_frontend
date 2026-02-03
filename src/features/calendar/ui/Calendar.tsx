@@ -1,7 +1,8 @@
-import React, { JSX, useState } from 'react';
+import React, { JSX, MouseEvent, useEffect, useMemo, useState } from 'react';
 import classes from './calendar.module.scss';
 import arrowLeft from '../../../shared/lib/assets/ArrowLeft.png'
 import arrowRight from '../../../shared/lib/assets/ArrowRight.png'
+import { MyButton } from '../../../shared/ui/button';
 
 interface CalendarProps {
     isLoading?: boolean;
@@ -16,6 +17,23 @@ export const Calendar: React.FC<CalendarProps> = ({onDateRangeSelect, isLoading,
     const [hoverDate, setHoverDate] = useState<Date | null>(null);
     const [open, setOpen] = useState<boolean>(false)
 
+    const getMonthCount = () => {
+        return window.innerWidth < 650 ? 1 : window.innerWidth < 950 ? 2 : 3
+    }
+
+    const [monthCount, setMonthCount] = useState<1 | 2 | 3>(getMonthCount())
+
+    useEffect(() => {
+
+        const setMonthCountWrap = () => {
+            setMonthCount(getMonthCount())
+        }
+
+        window.addEventListener('resize', setMonthCountWrap)
+
+        return () => window.removeEventListener('resize', setMonthCountWrap)
+    }, [])
+
     // Функции для навигации
     const prevMonth = (): void => {
         setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1));
@@ -26,9 +44,10 @@ export const Calendar: React.FC<CalendarProps> = ({onDateRangeSelect, isLoading,
     };
 
   // Получение дат для трех месяцев
+    
     const getThreeMonths = (): Date[] => {
         const months: Date[] = [];
-        let interval = oneDate ? [0, 0] : [-1, 1] 
+        let interval = monthCount === 3 ? oneDate ? [0, 0] : [-1, 1] :  monthCount === 2 ? [-1, 0] : [0, 0]
         for (let i = interval[0]; i <= interval[1]; i++) {
             const monthDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + i, 1);
             months.push(monthDate);
@@ -72,7 +91,7 @@ export const Calendar: React.FC<CalendarProps> = ({onDateRangeSelect, isLoading,
         if (!startDate || (startDate && endDate)) {
             newStartDate = date;
             newEndDate = null;
-        } else if (date > startDate) {
+        } else if (date >= startDate) {
             newEndDate = date;
         } else {
             newStartDate = date;
@@ -87,8 +106,8 @@ export const Calendar: React.FC<CalendarProps> = ({onDateRangeSelect, isLoading,
             setOpen(false)
         }
 
-        if (onDateRangeSelect && newStartDate && newEndDate) {
-            onDateRangeSelect(getLocalDate(newStartDate), getLocalDate(newEndDate));
+        if (onDateRangeSelect) {
+            onDateRangeSelect(newStartDate && getLocalDate(newStartDate), newEndDate && getLocalDate(newEndDate));
         }
     };
 
@@ -151,14 +170,29 @@ export const Calendar: React.FC<CalendarProps> = ({onDateRangeSelect, isLoading,
         return days;
     };
 
-    const months = getThreeMonths();
+    const setToday = () => {
+        const nowDate = new Date()
+        const tagetDate = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 0, 0, 0)
+        setStartDate(tagetDate)
+        setEndDate(tagetDate)
+        onDateRangeSelect && onDateRangeSelect(getLocalDate(tagetDate), getLocalDate(tagetDate));
+    }
 
-    const onOpen = () => {
+    const onOpen = (e: MouseEvent) => {
         if(!isLoading){
-            setOpen(!open)
+            const target = e.target as Element;
+            if(target.closest(`.${classes.today}`)){
+                setOpen(false)
+                setToday()
+            }
+            else{
+                setOpen(!open)
+            }
         }
     }
 
+    const months = useMemo(getThreeMonths, [monthCount, currentDate])
+    
     return (
         <section className={classes.calendarContainer + (oneDate ? ` ${classes.oneDate}` : '')}>
             <section 
@@ -181,6 +215,11 @@ export const Calendar: React.FC<CalendarProps> = ({onDateRangeSelect, isLoading,
                         </>
                     }
                 </p>
+                <section className={classes.today}>
+                    <MyButton>
+                        Сегодня
+                    </MyButton>
+                </section>
             </section>
             {
                 open

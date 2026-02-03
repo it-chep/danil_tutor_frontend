@@ -24,3 +24,28 @@
         align-items: center;
     }
 }
+
+@media (max-width: 800px) {
+    .container{
+        flex-direction: column;
+        align-items: start;
+        width: 100%;
+
+        .dropDown{
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 100%;
+
+            .sign{
+                color: #1d1d1d;
+                font-size: 15px;
+            }
+        }
+
+        .toggle{
+            display: flex;
+            align-items: center;
+        }
+    }
+}

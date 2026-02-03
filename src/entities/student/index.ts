@@ -1,3 +1,6 @@
+export { TransactionItemMobile } from "./ui/transactionItem/TransactionItemMobile";
+export { LessonItemMobile } from "./ui/lessonItem/LessonItemMobile";
+export { StudentItemMobile } from "./ui/item/StudentItemMobile";
 export { NotificationItem } from "./ui/notificationItem/NotificationItem";
 export { TransactionItem } from "./ui/transactionItem/TransactionItem";
 export { LessonItem } from "./ui/lessonItem/LessonItem";
@@ -7,5 +10,6 @@ export { StudentItem } from "./ui/item/StudentItem";
 export { useStudentActions } from "./lib/hooks/useStudentActions";
 export { default as studentReducer } from './model/reducers/StudentSlice'
 export { studentService } from "./api/StudentService";
+
 export { type IStudent, type IStudentData, type IStudentFinance, type IStudentChange, 
     type ILesson, type ITransactions, type INotifications, type IState } from './model/types'

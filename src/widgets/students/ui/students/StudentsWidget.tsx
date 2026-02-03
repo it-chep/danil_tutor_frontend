@@ -1,17 +1,19 @@
 import { FC, useEffect, useRef, useState } from "react";
 import classes from './studentsWidget.module.scss'
-import { IStudent, StudentItem, studentService } from "../../../entities/student";
-import { MyButton } from "../../../shared/ui/button";
-import { LoaderSpinner } from "../../../shared/ui/spinner";
-import { AuthError } from "../../../shared/lib/helpers/AuthError";
-import { useMyActions } from "../../../entities/my";
-import { useGlobalMessageActions } from "../../../entities/globalMessage";
+import { IStudent, StudentItem, studentService } from "../../../../entities/student";
+import { MyButton } from "../../../../shared/ui/button";
+import { LoaderSpinner } from "../../../../shared/ui/spinner";
+import { AuthError } from "../../../../shared/lib/helpers/AuthError";
+import { useMyActions } from "../../../../entities/my";
+import { useGlobalMessageActions } from "../../../../entities/globalMessage";
 import { useNavigate } from "react-router-dom";
-import { STUDENT_CREATE_ROUTE } from "../../../app/router/routes";
-import { useAppSelector } from "../../../app/store/store";
-import { HintWrap } from "./hint/Hint";
-import { SearchItems } from "../../../features/searchItems";
-import { StudentFilters } from "../../../features/studentFilters";
+import { STUDENT_CREATE_ROUTE } from "../../../../app/router/routes";
+import { useAppSelector } from "../../../../app/store/store";
+import { HintWrap } from "../hint/Hint";
+import { SearchItems } from "../../../../features/searchItems";
+import { StudentFilters } from "../../../../features/studentFilters";
+import { Items } from "../items/Items";
+import { Table } from "../table/Table";
 
 interface IProps {
     request: () => Promise<{students: IStudent[], students_count: number}>
@@ -80,22 +82,24 @@ export const StudentsWidget: FC<IProps> = ({request, add, highlight=true}) => {
                 (add || highlight)
                     &&
                 <section className={classes.header}>
-                    {
-                        highlight
-                            &&
-                        <HintWrap />
-                    }
-                    {
-                        my.role === 'admin'
-                            &&
-                        <section className={classes.filter}>
+                    <section className={classes.features}>
+                        {
+                            highlight
+                                &&
+                            <section className={classes.hint}>
+                                <HintWrap />
+                            </section>
+                        }
+                        {
+                            my.role === 'admin'
+                                &&
                             <StudentFilters onSelectedFilters={onSelectedFilters} />
-                        </section>
-                    }
+                        }
+                    </section>
                     {
                         add 
                             &&
-                        <section className={classes.button}> 
+                        <section className={classes.add}> 
                             <MyButton onClick={() => router(STUDENT_CREATE_ROUTE.path)}>
                                 Добавить студента
                             </MyButton>
@@ -129,36 +133,16 @@ export const StudentsWidget: FC<IProps> = ({request, add, highlight=true}) => {
                     ?
                 <section className="loader"><LoaderSpinner /></section>
                     :
-                <table className={classes.table}>
-                    <thead>
-                        <tr className={classes.item}>
-                            <th>ID</th>
-                            <th>Фио</th>
-                            {
-                                my.role !== 'tutor'
-                                    &&
-                                <>
-                                    <th>Фио родителя</th>
-                                    <th>Телеграм</th>
-                                    <th>Баланс</th>
-                                </>
-                            }
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {studentsSearch.map(student => 
-                            <StudentItem 
-                                highlight={highlight}
-                                key={student.id}
-                                student={student}
-                            >
-                                <MyButton onClick={() => router('/student/' + student.id)}>
-                                    Подробнее
-                                </MyButton>
-                            </StudentItem>
-                        )}
-                    </tbody>
-                </table>
+                <>
+                    <Items 
+                        studentsSearch={studentsSearch}
+                        highlight={highlight}
+                    />
+                    <Table 
+                        studentsSearch={studentsSearch}
+                        highlight={highlight}
+                    />
+                </>
             }
         </section>
     )

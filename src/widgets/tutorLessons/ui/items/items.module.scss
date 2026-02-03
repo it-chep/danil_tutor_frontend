@@ -1,0 +1,22 @@
+
+
+
+.items{
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .items{
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        gap: 30px;
+
+        .features{
+            display: flex;
+            align-items: start;
+            margin-top: 6px;
+            gap: 20px;
+        }
+    }
+}

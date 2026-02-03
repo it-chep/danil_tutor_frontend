@@ -6,6 +6,8 @@
 
     &.changeState{
         grid-template-columns: repeat(4, 1fr);
+        position: relative;
+        z-index: 19;
     }
 
     .changeState{
@@ -31,5 +33,21 @@
 
     .button{
         width: 200px;
+    }
+}
+
+@media (max-width: 850px) {
+    .card{
+        grid-template-columns: repeat(1, 1fr);
+
+        &.changeState{
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        .changeState{
+            border-bottom: none;
+            height: 100%;
+            padding: 20px 0;
+        }
     }
 }

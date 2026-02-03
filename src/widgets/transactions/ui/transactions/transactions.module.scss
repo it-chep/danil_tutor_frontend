@@ -26,23 +26,26 @@
         margin-top: 40px;
         margin-left: 40px;
     }
+}
 
-    .wrapTable{
-        overflow: auto;
-        height: 360px;
-        margin-top: 20px;
-    }
+@media (max-width: 400px) {
+    .content{
+        .count{
+            padding-bottom: 4px;
+        }
+        .items{
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow: auto;
+            height: 360px;
 
-    .table{
-        border-collapse: collapse;
-        width: 100%;
-        text-align: start;
-
-        .item{
-            border-bottom: 1px solid var(--black);
-            th{
-                text-align: start;
-                padding: 16px 6px;
+            .features{
+                display: flex;
+                align-items: start;
+                margin-top: 6px;
+                gap: 20px;
+                height: 40px;
             }
         }
     }

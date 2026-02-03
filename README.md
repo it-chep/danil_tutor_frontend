@@ -21,3 +21,6 @@ REACT_APP_SERVER_URL
 
 ### my id 
 REACT_APP_ID=12
+
+### mocks
+REACT_APP_USE_MOCK='true'

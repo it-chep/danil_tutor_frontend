@@ -12,3 +12,10 @@
         }
     }
 }
+
+@media (max-width: 1200px) {
+    .card{
+        display: flex;
+        flex-direction: column;
+    }
+}

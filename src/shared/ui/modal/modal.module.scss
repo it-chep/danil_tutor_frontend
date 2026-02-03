@@ -21,8 +21,9 @@
     }
 
     .content{
+        display: flex;
         position: relative;
         z-index: 99;
+        max-width: calc(100% - 20px);
     }
-
 }
